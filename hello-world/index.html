@@ -2,20 +2,17 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Hello World</title>
-    <meta
-      name="description"
-      content="一个简单的 Hello World 页面，用几种语言打个招呼。"
-    />
+    <meta name="description" content="一本很小的博客。同一种问候，写成六则短记。" />
     <style>
       :root {
-        --paper: #f4f0e6;
-        --ink: #1c1915;
-        --muted: #5e584e;
-        --line: #d8d0c2;
-        --accent: #0f6e56;
-        --accent-ink: #f7f4ec;
+        --bg: #fbfbfd;
+        --text: #1d1d1f;
+        --secondary: #6e6e73;
+        --tertiary: #86868b;
+        --line: #d2d2d7;
+        --link: #0066cc;
       }
 
       * {
@@ -30,209 +27,348 @@
 
       body {
         min-height: 100dvh;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-        padding:
-          env(safe-area-inset-top)
-          env(safe-area-inset-right)
-          env(safe-area-inset-bottom)
-          env(safe-area-inset-left);
+        background: var(--bg);
+        color: var(--text);
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.47059;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 3px;
+        border-radius: 2px;
       }
 
       .page {
+        width: min(40rem, 100%);
         min-height: 100dvh;
+        margin-inline: auto;
         display: flex;
         flex-direction: column;
-        width: min(40rem, calc(100% - 2.5rem));
-        margin-inline: auto;
-        padding-block: 1.75rem 2rem;
+        padding:
+          max(1.25rem, env(safe-area-inset-top))
+          max(1.375rem, env(safe-area-inset-right))
+          max(2rem, env(safe-area-inset-bottom))
+          max(1.375rem, env(safe-area-inset-left));
       }
 
-      .top {
+      .masthead {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 1rem;
-        padding-bottom: 1.25rem;
+        padding-bottom: 0.9rem;
         border-bottom: 1px solid var(--line);
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 0.8125rem;
-        color: var(--muted);
       }
 
-      .mark {
-        color: var(--accent);
+      .name {
+        color: var(--text);
+        font-size: 1.0625rem;
         font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+      }
+
+      .about-link {
+        color: var(--link);
+        font-size: 0.875rem;
+        line-height: 1.2;
+        text-decoration: none;
+      }
+
+      .about-link[aria-current="page"] {
+        color: var(--text);
       }
 
       main {
         flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding-block: 3.5rem;
-      }
-
-      .kicker {
-        margin: 0 0 0.75rem;
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 0.8125rem;
-        color: var(--accent);
       }
 
       h1 {
-        margin: 0;
-        font-size: clamp(3.25rem, 10vw, 5.5rem);
-        font-weight: 500;
-        line-height: 0.95;
+        margin: 2.75rem 0 0.6rem;
+        font-size: clamp(2.5rem, 8vw, 3.25rem);
+        font-weight: 600;
+        line-height: 1.08;
         text-wrap: balance;
       }
 
-      .lead {
-        max-width: 28rem;
-        margin: 1.25rem 0 0;
-        font-size: 1.125rem;
-        line-height: 1.55;
-        color: var(--muted);
+      h1:focus {
+        outline: none;
+      }
+
+      .lede,
+      .meta,
+      .excerpt,
+      .prose p,
+      .quiet {
         text-wrap: pretty;
       }
 
-      .languages {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-top: 2rem;
-        padding: 0;
+      .lede {
+        margin: 0 0 2.25rem;
+        color: var(--secondary);
+        font-size: 1.1875rem;
+        line-height: 1.4;
+      }
+
+      .posts {
         list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--line);
       }
 
-      button {
-        appearance: none;
-        border: 1px solid var(--line);
-        background: transparent;
-        color: var(--ink);
-        font-family: ui-sans-serif, system-ui, sans-serif;
+      .posts a {
+        display: block;
+        padding: 1.25rem 0 1.3rem;
+        border-bottom: 1px solid var(--line);
+        text-decoration: none;
+      }
+
+      .posts a:hover h2,
+      .posts a:focus-visible h2 {
+        color: var(--link);
+      }
+
+      .meta {
+        margin: 0;
+        color: var(--tertiary);
+        font-size: 0.75rem;
+        line-height: 1.3;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .posts h2 {
+        margin: 0.3rem 0 0.25rem;
+        font-size: 1.3125rem;
+        font-weight: 600;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+
+      .excerpt {
+        margin: 0;
+        color: var(--secondary);
         font-size: 0.9375rem;
-        line-height: 1;
-        padding: 0.7rem 0.9rem;
-        border-radius: 999px;
-        cursor: pointer;
+        line-height: 1.45;
       }
 
-      button:hover {
-        border-color: var(--ink);
+      .back {
+        display: inline-block;
+        margin-top: 1.75rem;
+        color: var(--link);
+        font-size: 0.875rem;
+        text-decoration: none;
       }
 
-      button[aria-pressed="true"] {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--accent-ink);
+      .prose p {
+        margin: 1.15rem 0 0;
+        font-size: 1.0625rem;
+        line-height: 1.6;
       }
 
-      button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
+      .prose p:first-of-type {
+        margin-top: 1.75rem;
+        font-size: 1.25rem;
+        line-height: 1.45;
       }
 
       footer {
-        padding-top: 1.25rem;
+        margin-top: 3rem;
+        padding-top: 1rem;
         border-top: 1px solid var(--line);
-        font-family: ui-sans-serif, system-ui, sans-serif;
-        font-size: 0.8125rem;
-        color: var(--muted);
+        color: var(--tertiary);
+        font-size: 0.75rem;
       }
     </style>
   </head>
   <body>
     <div class="page">
-      <header class="top">
-        <span class="mark">Hello World</span>
-        <span>一页纸的问候</span>
+      <header class="masthead">
+        <a class="name" href="#/">Hello World</a>
+        <a class="about-link" id="about-link" href="#/about">关于</a>
       </header>
-      <main>
-        <p class="kicker" id="language-label">中文</p>
-        <h1 id="greeting">你好，世界</h1>
-        <p class="lead" id="lead">
-          选一种语言，用同一种意思打个招呼。这个页面只做这一件事。
-        </p>
-        <ul class="languages" aria-label="选择问候语言">
-          <li>
-            <button type="button" data-lang="zh" aria-pressed="true">中文</button>
-          </li>
-          <li>
-            <button type="button" data-lang="en" aria-pressed="false">English</button>
-          </li>
-          <li>
-            <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
-          </li>
-          <li>
-            <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
-          </li>
-          <li>
-            <button type="button" data-lang="es" aria-pressed="false">Español</button>
-          </li>
-          <li>
-            <button type="button" data-lang="fr" aria-pressed="false">Français</button>
-          </li>
-        </ul>
-      </main>
+      <main id="main"></main>
       <footer>静态页面，不收集任何内容。</footer>
     </div>
     <script>
-      const greetings = {
-        zh: {
+      const posts = [
+        {
+          id: "zh",
+          lang: "zh-CN",
           label: "中文",
           title: "你好，世界",
-          lead: "选一种语言，用同一种意思打个招呼。这个页面只做这一件事。",
+          excerpt: "写给机器的第一句话，通常就是这句。",
+          paragraphs: [
+            "「你好，世界。」",
+            "写给机器的第一句话，通常就是这句。我把它放在最上面，当作这页的开篇。",
+          ],
         },
-        en: {
+        {
+          id: "en",
+          lang: "en",
           label: "English",
           title: "Hello, World",
-          lead: "Pick a language and say the same thing another way. That is the whole page.",
+          excerpt: "Usually the first sentence a program is taught to print.",
+          paragraphs: [
+            "Hello, World.",
+            "It is usually the first sentence a program is taught to print. This note keeps that sentence.",
+          ],
         },
-        ja: {
+        {
+          id: "ja",
+          lang: "ja",
           label: "日本語",
           title: "こんにちは、世界",
-          lead: "言語を選ぶと、同じ挨拶が別の言い方になります。このページはそれだけです。",
+          excerpt: "プログラムが最初に覚える挨拶です。",
+          paragraphs: [
+            "こんにちは、世界。",
+            "プログラムが最初に覚える挨拶を、短いノートのまま残しています。",
+          ],
         },
-        ko: {
+        {
+          id: "ko",
+          lang: "ko",
           label: "한국어",
           title: "안녕, 세상",
-          lead: "언어를 고르면 같은 인사를 다른 말로 바꿉니다. 이 페이지는 그것만 합니다.",
+          excerpt: "프로그램이 처음 배우는 인사입니다.",
+          paragraphs: [
+            "안녕, 세상.",
+            "프로그램이 처음 배우는 인사를 짧은 글로 남겨 둡니다.",
+          ],
         },
-        es: {
+        {
+          id: "es",
+          lang: "es",
           label: "Español",
           title: "Hola, mundo",
-          lead: "Elige un idioma y di lo mismo de otra forma. La página no hace nada más.",
+          excerpt: "Suele ser la primera frase que aprende un programa.",
+          paragraphs: [
+            "Hola, mundo.",
+            "Suele ser la primera frase que aprende un programa. Aquí queda como una nota breve.",
+          ],
         },
-        fr: {
+        {
+          id: "fr",
+          lang: "fr",
           label: "Français",
           title: "Bonjour, le monde",
-          lead: "Choisis une langue et dis la même chose autrement. La page s’arrête là.",
+          excerpt: "Souvent la première phrase qu’un programme apprend à dire.",
+          paragraphs: [
+            "Bonjour, le monde.",
+            "C’est souvent la première phrase qu’un programme apprend à dire. Elle tient ici en une courte note.",
+          ],
         },
-      };
+      ];
 
-      const greeting = document.getElementById("greeting");
-      const lead = document.getElementById("lead");
-      const languageLabel = document.getElementById("language-label");
-      const buttons = document.querySelectorAll("button[data-lang]");
+      const published = "2026年12月11日";
+      const main = document.getElementById("main");
+      const aboutLink = document.getElementById("about-link");
 
-      buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const next = greetings[button.dataset.lang];
-          if (!next) return;
-          greeting.textContent = next.title;
-          lead.textContent = next.lead;
-          languageLabel.textContent = next.label;
-          document.documentElement.lang =
-            button.dataset.lang === "zh" ? "zh-CN" : button.dataset.lang;
-          document.title = next.title;
-          buttons.forEach((item) => {
-            item.setAttribute("aria-pressed", item === button ? "true" : "false");
-          });
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      function clear(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function focusHeading() {
+        const heading = main.querySelector("h1");
+        if (!heading) return;
+        heading.tabIndex = -1;
+        heading.focus();
+      }
+
+      function renderIndex() {
+        document.title = "Hello World";
+        document.documentElement.lang = "zh-CN";
+        aboutLink.removeAttribute("aria-current");
+        main.append(el("h1", null, "笔记"), el("p", "lede", "同一种问候，六则短记。"));
+        const list = el("ul", "posts");
+        posts.forEach((post) => {
+          const item = el("li");
+          const link = el("a");
+          link.href = "#/post/" + post.id;
+          link.append(
+            el("p", "meta", post.label),
+            el("h2", null, post.title),
+            el("p", "excerpt", post.excerpt),
+          );
+          item.append(link);
+          list.append(item);
         });
-      });
+        main.append(list);
+      }
+
+      function renderPost(post) {
+        document.title = post.title;
+        document.documentElement.lang = post.lang;
+        aboutLink.removeAttribute("aria-current");
+        const back = el("a", "back", "笔记");
+        back.href = "#/";
+        const meta = el("p", "meta");
+        meta.append(post.label, " · ", published);
+        const prose = el("div", "prose");
+        post.paragraphs.forEach((paragraph) => {
+          prose.append(el("p", null, paragraph));
+        });
+        const article = el("article");
+        article.append(back, meta, el("h1", null, post.title), prose);
+        main.append(article);
+      }
+
+      function renderAbout() {
+        document.title = "关于 · Hello World";
+        document.documentElement.lang = "zh-CN";
+        aboutLink.setAttribute("aria-current", "page");
+        const back = el("a", "back", "笔记");
+        back.href = "#/";
+        const article = el("article", "prose");
+        article.append(
+          back,
+          el("h1", null, "关于"),
+          el("p", null, "这是一个 Hello World 页面，排成一本很小的博客。"),
+          el("p", null, "六则短记说的是同一句话。页面是静态的，不收集任何内容。"),
+        );
+        main.append(article);
+      }
+
+      function renderMissing() {
+        document.title = "没有这篇笔记";
+        document.documentElement.lang = "zh-CN";
+        aboutLink.removeAttribute("aria-current");
+        const back = el("a", "back", "回到笔记");
+        back.href = "#/";
+        main.append(back, el("h1", null, "没有这篇笔记"), el("p", "lede", "这篇地址没有对应的短记。"));
+      }
+
+      function render(moveFocus) {
+        clear(main);
+        const path = (location.hash.replace(/^#/, "") || "/").replace(/\/+$/, "") || "/";
+        const match = path.match(/^\/post\/([a-z]+)$/);
+        if (path === "/") renderIndex();
+        else if (path === "/about") renderAbout();
+        else if (match) {
+          const post = posts.find((item) => item.id === match[1]);
+          if (post) renderPost(post);
+          else renderMissing();
+        } else renderMissing();
+        if (moveFocus) focusHeading();
+      }
+
+      window.addEventListener("hashchange", () => render(true));
+      render(location.hash.length > 1);
     </script>
   </body>
 </html>
